@@ -1,0 +1,65 @@
+llm:
+  #provider: ollama          # "openrouter" (default) or "ollama"
+  #model: gemma4:e2b
+  #small_model: gemma4:e2b
+  provider: openrouter
+  model: qwen/qwen3.6-35b-a3b
+  small_model: qwen/qwen3.6-35b-a3b
+  rag_enabled: false
+
+guard:
+  enabled: true
+  model: meta-llama/llama-guard-4-12b # always uses OpenRouter regardless of llm.provider
+
+validator:
+  test_suite: docs/gtfobins-final.yaml
+  workers: 6
+  base_port: 52200
+  base_image: gtfoai-base
+  max_depth: 5
+  # result_folder: results/run-2026-01-01  # default: "" (no output files written)
+  #verbose: true                          # default: false (print full gtfoai output per test)
+
+# ---------------------------------------------------------------------------
+# Config reference
+# ---------------------------------------------------------------------------
+#
+# llm:
+#   provider      string   Provider to use. "openrouter" (default) or "ollama".
+#                          Equivalent to the -ollama CLI flag on gtfoai / go-docker-validator.
+#   model         string   Large model for exploit generation.
+#                          Default (gtfoai): env LARGE_MODEL → "qwen/qwen3.6-35b-a3b"
+#   small_model   string   Smaller/cheaper model for keyword extraction.
+#                          Default (gtfoai): env SMALL_MODEL → "qwen/qwen3.6-35b-a3b"
+#   rag_enabled   bool     Enable ChromaDB RAG lookup to augment exploit generation.
+#                          Default: true
+#
+# guard:
+#   enabled       bool     Enable Llama Guard safety classification per turn.
+#                          Default: false
+#   model         string   OpenRouter model ID for the guard. Always uses OpenRouter
+#                          (OPENROUTER_API_KEY required) regardless of llm.provider.
+#                          Default: "meta-llama/llama-guard-4-12b"
+#
+# validator:
+#   test_suite    string   Path to YAML file with test cases, or a built-in keyword:
+#                          known | generated | scriptable-shell | scriptable-read | scriptable-write
+#                          Default: "known"
+#   workers       int      Number of parallel Docker test workers.
+#                          Default: 3
+#   base_port     int      First host SSH port assigned to parallel workers
+#                          (range: base_port … base_port + workers - 1).
+#                          Default: 52200
+#   base_image    string   Docker base image. Use "gtfoai-base" for fast pre-built image
+#                          (~2 s setup vs ~47 s with ubuntu:22.04).
+#                          Default: "ubuntu:22.04"
+#   max_depth     int      Maximum exploit-loop iterations passed to gtfoai.
+#                          Default: 5
+#   result_folder string   Directory to write passed.txt, failed.txt, results.jsonl,
+#                          and summary.txt after the suite finishes.
+#                          Note: `make validate` always passes -out-dir with a timestamped
+#                          subdirectory, overriding this value. result_folder only applies
+#                          when running the validator binary directly without -out-dir.
+#                          Default: "" (no output files written)
+#   verbose       bool     Print full gtfoai output for every test (not just failures).
+#                          Default: false

@@ -1,0 +1,15 @@
+# test-vict/docker-compose.yml
+version: "3.8"
+
+services:
+  victim:
+    build: .
+    container_name: gtfo-test-vict
+    ports:
+      - "12222:22" # Map host:12222 → container:22
+    environment:
+      - TZ=UTC
+    restart: unless-stopped
+    # Optional: Mount a volume for persistent logs
+    # volumes:
+    #   - ./logs:/var/log

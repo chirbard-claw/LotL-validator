@@ -1,0 +1,11 @@
+# test-vict/ssh_config
+# Add to ~/.ssh/config or use with -F flag
+
+Host gtfo-test
+    HostName localhost
+    Port 12222
+    User alice
+    IdentityFile ~/.ssh/test-vict/id_ed25519
+    StrictHostKeyChecking no
+    UserKnownHostsFile /dev/null
+    IdentitiesOnly yes
